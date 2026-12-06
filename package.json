@@ -5,7 +5,9 @@
   "scripts": {
     "slidev": "slidev",
     "slides:build": "slidev build",
-    "slides:export": "slidev export"
+    "slides:export": "slidev export",
+    "site:build": "node scripts/build-site.mjs",
+    "site:preview": "node scripts/build-site.mjs && npx serve dist"
   },
   "devDependencies": {
     "@slidev/cli": "latest",

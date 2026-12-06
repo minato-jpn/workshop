@@ -6,3 +6,4 @@ apm_modules/
 .claude/skills/
 .claude/settings.local.json
 node_modules/
+dist/
