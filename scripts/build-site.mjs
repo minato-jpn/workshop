@@ -1,10 +1,10 @@
 // 各勉強会ディレクトリのスライドを集めて dist/ に統合する。
-// 対象は Slidev のデッキのみ: <dir>/slides.md (先頭に routerMode: hash が必要)。
+// 対象は Slidev のデッキのみ: <dir>/slides.md または <dir>/slidev/slides.md (先頭に routerMode: hash が必要)。
 // 旧来の静的HTMLスライド(<dir>/slides/index.html)は対象外。
 // 使い方: npm run site:build  →  dist/index.html が全スライドへの入口になる。
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 const out = "dist";
 rmSync(out, { recursive: true, force: true });
@@ -16,12 +16,12 @@ const isDir = (d) => d.isDirectory() && !d.name.startsWith(".") && !["node_modul
 
 const decks = [];
 for (const d of readdirSync(".", { withFileTypes: true }).filter(isDir)) {
-  const md = join(d.name, "slides.md");
-  if (existsSync(md)) {
+  const md = ["slides.md", join("slidev", "slides.md")].map((f) => join(d.name, f)).find(existsSync);
+  if (md) {
     const src = readFileSync(md, "utf8");
     if (!/^routerMode:\s*hash/m.test(src)) console.warn(`warn: ${md} に routerMode: hash がありません(サブパスで動かない可能性)`);
     const title = src.match(/^title:\s*(.+)$/m)?.[1].trim() || d.name;
-    execFileSync("npx", ["slidev", "build", md, "--base", "./", "--out", join("..", out, d.name)], { stdio: "inherit" });
+    execFileSync("npx", ["slidev", "build", md, "--base", "./", "--out", resolve(out, d.name)], { stdio: "inherit" });
     decks.push({ dir: d.name, title });
   }
 }
