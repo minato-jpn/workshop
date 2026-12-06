@@ -11,6 +11,10 @@ targets:
 dependencies:
   apm:
     - lewislulu/html-ppt-skill
+    - slidevjs/slidev/skills/slidev
+    - DietrichGebert/ponytail/skills/ponytail
+    - emilkowalski/skills
+    - coji/natural-japanese/skills/critical-thinking
   mcp: []
 includes: auto
 scripts: {}
