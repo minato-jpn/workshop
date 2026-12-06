@@ -1,0 +1,20 @@
+name: workshop
+version: 1.0.0
+description: APM project for workshop
+author: minato-jpn
+# Which agent platforms to deploy to.
+# Resolution order: --target flag > this field > 'apm config set target'
+# > auto-detect from filesystem.
+# Accepted values: agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, windsurf
+targets:
+  - claude
+dependencies:
+  apm:
+    - lewislulu/html-ppt-skill
+    - slidevjs/slidev/skills/slidev
+    - DietrichGebert/ponytail/skills/ponytail
+    - emilkowalski/skills
+    - coji/natural-japanese/skills/critical-thinking
+  mcp: []
+includes: auto
+scripts: {}

@@ -1,0 +1,8 @@
+
+# APM dependencies
+apm_modules/
+
+# APM-deployed skills (restore with `apm install`)
+.claude/skills/
+.claude/settings.local.json
+node_modules/

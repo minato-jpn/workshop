@@ -1,0 +1,15 @@
+{
+  "name": "workshop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "slidev": "slidev",
+    "slides:build": "slidev build",
+    "slides:export": "slidev export"
+  },
+  "devDependencies": {
+    "@slidev/cli": "latest",
+    "@slidev/theme-default": "latest",
+    "playwright-chromium": "latest"
+  }
+}
