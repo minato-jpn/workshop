@@ -21,16 +21,14 @@ clone 直後や別マシンでは `apm install`（CI なら `apm install --froze
 | スキル | 用途 |
 |---|---|
 | `lt-content` | LT の発表内容を、インタビューから作る（テーマ候補 → 深掘り → 台本の下書き） |
-| `lt-deck` | 話した内容のメモから、発表原稿 → HTML スライド → レビューまでを作る |
 | `skill-forge` | 複数ペインで分担した作業を、再利用できるスキルにまとめる |
 
-LT の流れは `lt-content` → `lt-deck`。`skill-forge` は、スキル自体を作る・直すときに使う。
+LT の内容は `lt-content` で作る。`skill-forge` は、スキル自体を作る・直すときに使う。
 
 ### 外部（`apm.yml` の依存）
 
 | スキル | 出どころ | 用途 |
 |---|---|---|
-| `html-ppt` | `lewislulu/html-ppt-skill` | HTML 形式のスライドを作る（`lt-deck` が利用） |
 | `slidev` | `slidevjs/slidev/skills/slidev` | Slidev（Markdown + Vue）でスライドを作る |
 | `astryx` | `meta/astryx/plugins/astryx/skills/astryx` | Astryx（React のデザインシステム）で UI を作る。CLI の `astryx build` などを使う手順を指示する |
 | `ponytail` | `DietrichGebert/ponytail/skills/ponytail` | 最小の変更で解く「怠け者のシニア開発者」モード |

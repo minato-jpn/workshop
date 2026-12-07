@@ -11,7 +11,7 @@
 ## 前提
 - 入力：<絶対パス>（編集してよいか）
 - 出力：<絶対パス>
-- 使ったスキル・ツール：<例：html-ppt、headless Chrome、Python>
+- 使ったスキル・ツール：<例：slidev、headless Chrome、Python>
 
 ## 手順
 1. <やったこと>。<なぜその順番か>

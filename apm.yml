@@ -10,7 +10,6 @@ targets:
   - claude
 dependencies:
   apm:
-    - lewislulu/html-ppt-skill
     - slidevjs/slidev/skills/slidev
     - DietrichGebert/ponytail/skills/ponytail
     - emilkowalski/skills
