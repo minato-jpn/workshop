@@ -2,7 +2,7 @@
 theme: default
 title: 前回の復習：RSC Payload とバンドル
 info: |
-  フロントエンド勉強会 2026-10-27
+  フロントエンド勉強会 2026-11-24
 transition: slide-left
 routerMode: hash
 mdc: true
