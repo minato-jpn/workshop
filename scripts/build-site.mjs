@@ -15,21 +15,24 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">"
 const isDir = (d) => d.isDirectory() && !d.name.startsWith(".") && !["node_modules", out].includes(d.name);
 
 const decks = [];
-for (const d of readdirSync(".", { withFileTypes: true }).filter(isDir)) {
-  const md = ["slides.md", join("slidev", "slides.md")].map((f) => join(d.name, f)).find(existsSync);
+// 直下のディレクトリと、frontend-study-group/ の中の各回を対象にする
+const dirsIn = (base) => readdirSync(base, { withFileTypes: true }).filter(isDir).map((d) => join(base, d.name));
+const targets = [...dirsIn("."), ...(existsSync("frontend-study-group") ? dirsIn("frontend-study-group") : [])];
+for (const dir of targets) {
+  const md = ["slides.md", join("slidev", "slides.md")].map((f) => join(dir, f)).find(existsSync);
   if (md) {
     const src = readFileSync(md, "utf8");
     if (!/^routerMode:\s*hash/m.test(src)) console.warn(`warn: ${md} に routerMode: hash がありません(サブパスで動かない可能性)`);
-    const title = src.match(/^title:\s*(.+)$/m)?.[1].trim() || d.name;
-    execFileSync("npx", ["slidev", "build", md, "--base", "./", "--out", resolve(out, d.name)], { stdio: "inherit" });
-    decks.push({ dir: d.name, title });
+    const title = src.match(/^title:\s*(.+)$/m)?.[1].trim() || dir;
+    execFileSync("npx", ["slidev", "build", md, "--base", "./", "--out", resolve(out, dir)], { stdio: "inherit" });
+    decks.push({ dir, title });
   }
 }
 // 各スライドに「← 一覧」リンクを差し込む(元ファイルは変更せず dist 側だけ)
-const backLink = `<a href="../" style="position:fixed;top:8px;left:8px;z-index:99999;padding:4px 10px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;font:12px system-ui,sans-serif;text-decoration:none;opacity:.35" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.35">← 一覧</a>`;
+const backLink = (dir) => `<a href="${"../".repeat(dir.split("/").length)}" style="position:fixed;top:8px;left:8px;z-index:99999;padding:4px 10px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;font:12px system-ui,sans-serif;text-decoration:none;opacity:.35" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.35">← 一覧</a>`;
 for (const d of decks) {
   const f = join(out, d.dir, "index.html");
-  writeFileSync(f, readFileSync(f, "utf8").replace(/<\/body>/i, `${backLink}</body>`));
+  writeFileSync(f, readFileSync(f, "utf8").replace(/<\/body>/i, `${backLink(d.dir)}</body>`));
 }
 
 decks.sort((a, b) => b.dir.localeCompare(a.dir)); // 新しい順
